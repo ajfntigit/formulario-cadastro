@@ -1,0 +1,267 @@
+:root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --primary: #38bdf8;
+    --success: #22c55e;
+    --danger: #ef4444;
+    --text: #e2e8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ===== PÁGINA ===== */
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, var(--bg), var(--card));
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    min-height: 100vh;
+    padding: 20px;
+}
+
+/* ===== FEEDBACK ===== */
+.feedback {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: var(--danger);
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: none;
+    box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+/* ===== VISIBILIDADE ===== */
+.oculto { display: none; }
+.visivel { display: flex; }
+
+/* ===== CONTAINER ===== */
+.container {
+    width: clamp(300px, 90%, 420px);
+    background: var(--card);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    flex-direction: column;
+
+    border: 1px solid rgba(56, 189, 248, 0.15);
+}
+
+/* ===== TEXTO ===== */
+h1 {
+    text-align: center;
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+.descricao {
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+/* ===== FIELDSET ===== */
+fieldset {
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(4px);
+}
+
+legend {
+    color: var(--primary);
+    font-weight: 600;
+    padding: 0 10px;
+}
+
+/* ===== LABEL ===== */
+label {
+    color: #cbd5f5;
+    font-size: 0.9rem;
+}
+
+/* ===== CAMPOS ===== */
+input, select, textarea {
+    width: 100%;
+    padding: 0.7rem;
+    margin-bottom: 0.7rem;
+    border-radius: 10px;
+
+    background: #020617;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    color: white;
+
+    box-shadow: inset 0 0 8px rgba(0,0,0,0.6);
+    transition: 0.3s;
+}
+
+/* Hover */
+input:hover, textarea:hover, select:hover {
+    border-color: rgba(56, 189, 248, 0.6);
+}
+
+/* Focus */
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 10px var(--primary);
+    outline: none;
+}
+
+/* ===== BOTÕES ===== */
+.botoes {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+/* Active */
+button:active {
+    transform: scale(0.95);
+}
+
+/* Enviar */
+button[type="submit"] {
+    background: var(--success);
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: #16a34a;
+    transform: scale(1.05);
+}
+
+/* Limpar */
+#btnLimpar {
+    background: var(--danger);
+    color: white;
+}
+
+#btnLimpar:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+/* ===== POPUPS ===== */
+.popup {
+    position: fixed;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+}
+
+.popup.visivel {
+    display: flex;
+}
+
+.popup-content {
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    padding: 2rem;
+    border-radius: 16px;
+    text-align: center;
+    color: white;
+
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.6);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+
+    width: 90%;
+    max-width: 350px;
+
+    animation: aparecer 0.4s ease;
+}
+
+.popup-content h2 {
+    color: var(--primary);
+    font-size: 1.6rem;
+}
+
+/* ===== BOTÕES POPUP ===== */
+.botoes-popup {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.botoes-popup button {
+    flex: 1;
+}
+
+/* ===== ANIMAÇÃO ===== */
+@keyframes aparecer {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width: 768px) {
+
+    body {
+        align-items: flex-start;
+        padding: 20px 10px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 1.2rem;
+        border-radius: 12px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    .descricao {
+        font-size: 0.9rem;
+    }
+
+    fieldset {
+        padding: 12px;
+    }
+
+    input, select, textarea {
+        padding: 0.6rem;
+        font-size: 0.9rem;
+    }
+
+    textarea {
+        min-height: 120px;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}

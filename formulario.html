@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- FEEDBACK ACESSÍVEL -->
+    <div id="feedback" class="feedback" aria-live="assertive"></div>
+
+    <!-- POPUP BOAS-VINDAS -->
+    <div class="popup visivel" id="welcomePopup" role="dialog" aria-modal="true">
+        <div class="popup-content">
+            <h2>Seja Bem-vindo!</h2>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO -->
+    <main class="container oculto" id="conteudo">
+
+        <section>
+            <h1>Cadastro de Usuário</h1>
+            <p id="descricao">Preencha os dados abaixo para se cadastrar.</p>
+        </section>
+
+        <form id="formulario" aria-describedby="descricao">
+
+            <fieldset>
+                <legend>Informações pessoais</legend>
+
+                <label for="nome">Nome:</label>
+                <input id="nome" type="text">
+
+                <label for="email">Email:</label>
+                <input id="email" type="email">
+
+                <label for="idade">Idade:</label>
+                <input id="idade" type="number">
+
+                <label for="genero">Gênero:</label>
+                <select id="genero">
+                    <option value="">Selecione</option>
+                    <option>Masculino</option>
+                    <option>Feminino</option>
+                </select>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem"></textarea>
+            </fieldset>
+
+            <div class="botoes">
+                <button type="submit">Enviar</button>
+                <button type="button" id="btnLimpar">Limpar</button>
+            </div>
+        </form>
+    </main>
+
+    <!-- POPUPS -->
+    <div class="popup oculto" id="popupSucesso" role="dialog" aria-modal="true">
+        <div class="popup-content">
+            <h2>Cadastro enviado com sucesso!</h2>
+        </div>
+    </div>
+
+    <div class="popup oculto" id="popupLimpeza" role="dialog" aria-modal="true">
+        <div class="popup-content">
+            <h2>Deseja apagar os dados?</h2>
+
+            <div class="botoes-popup">
+                <button id="confirmar">Sim</button>
+                <button id="cancelar">Não</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
